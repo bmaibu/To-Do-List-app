@@ -1,0 +1,175 @@
+/**
+ * ThemeToggle Component Styles
+ * - Animated toggle track
+ * - Sun / moon icon transitions
+ * - Responsive for all screen sizes
+ */
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    padding: var(--spacing-xs);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-base);
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* ================= TRACK ================= */
+
+.toggle-track {
+    width: 4rem;
+    height: 2rem;
+    border-radius: var(--radius-full);
+    position: relative;
+    transition: all var(--transition-base);
+}
+
+.toggle-track.light {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.toggle-track.dark {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+}
+
+/* ================= THUMB ================= */
+
+.toggle-thumb {
+    position: absolute;
+    top: 0.125rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: white;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+}
+
+.toggle-track.light .toggle-thumb {
+    left: 0.125rem;
+}
+
+.toggle-track.dark .toggle-thumb {
+    left: calc(100% - 1.875rem);
+}
+
+/* ================= ICON ================= */
+
+.theme-icon {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+    transition: all var(--transition-base);
+}
+
+.toggle-track.light .theme-icon {
+    color: #f59e0b;
+}
+
+.toggle-track.dark .theme-icon {
+    color: #4f46e5;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Large tablets / small laptops */
+@media (max-width: 1024px) {
+    .toggle-track {
+        width: 3.75rem;
+        height: 1.9rem;
+    }
+
+    .toggle-thumb {
+        width: 1.65rem;
+        height: 1.65rem;
+    }
+
+    .toggle-track.dark .toggle-thumb {
+        left: calc(100% - 1.8rem);
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .toggle-track {
+        width: 3.6rem;
+        height: 1.8rem;
+    }
+
+    .toggle-thumb {
+        width: 1.55rem;
+        height: 1.55rem;
+    }
+
+    .theme-icon {
+        width: 0.95rem;
+        height: 0.95rem;
+    }
+
+    .toggle-track.dark .toggle-thumb {
+        left: calc(100% - 1.7rem);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .toggle-track {
+        width: 3.5rem;
+        height: 1.75rem;
+    }
+
+    .toggle-thumb {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .theme-icon {
+        width: 0.875rem;
+        height: 0.875rem;
+    }
+
+    .toggle-track.dark .toggle-thumb {
+        left: calc(100% - 1.625rem);
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 360px) {
+    .toggle-track {
+        width: 3.25rem;
+        height: 1.6rem;
+    }
+
+    .toggle-thumb {
+        width: 1.4rem;
+        height: 1.4rem;
+    }
+
+    .toggle-track.dark .toggle-thumb {
+        left: calc(100% - 1.525rem);
+    }
+}
+
+/* Touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .theme-toggle:hover {
+        transform: none;
+    }
+
+    .theme-toggle {
+        padding: calc(var(--spacing-xs) + 0.1rem);
+    }
+}

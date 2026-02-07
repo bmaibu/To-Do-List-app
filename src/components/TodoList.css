@@ -1,0 +1,11 @@
+/**
+ * TodoList Component Styles
+ * 
+ * Container styles for the list of todo items
+ */
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}

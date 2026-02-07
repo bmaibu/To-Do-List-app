@@ -1,0 +1,495 @@
+/**
+ * App Component Styles (Enhanced Responsive Design)
+ * 
+ * Main application layout including:
+ * - Fixed navbar and sidebar layout
+ * - Enhanced statistics grid
+ * - Page header
+ * - Calendar section
+ * - Date filter banner
+ * - Main content area with proper spacing
+ * - Footer
+ * - Comprehensive responsive design for all screen sizes
+ */
+
+/* ===== APP LAYOUT ===== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== MAIN CONTENT WITH SIDEBAR ===== */
+.app-main.with-sidebar {
+  flex: 1;
+  margin-left: 280px;
+  /* Sidebar width */
+  margin-top: 4rem;
+  /* Navbar height */
+  padding: var(--spacing-2xl) 0;
+  transition: margin-left var(--transition-base);
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2xl);
+  animation: fadeIn var(--transition-base);
+  gap: var(--spacing-lg);
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ===== CALENDAR SECTION ===== */
+.calendar-section {
+  margin-bottom: var(--spacing-2xl);
+  animation: scaleIn var(--transition-base);
+}
+
+/* ===== DATE FILTER BANNER ===== */
+.date-filter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xl);
+  animation: slideIn var(--transition-base);
+}
+
+.date-filter-banner span {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.clear-filter-btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: var(--font-primary);
+  /* Touch-friendly minimum size */
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.clear-filter-btn:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+}
+
+.clear-filter-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== ENHANCED STATISTICS GRID ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+  animation: scaleIn var(--transition-base);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  /* Touch-friendly minimum size */
+  min-height: 80px;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  transition: all var(--transition-base);
+}
+
+.stat-card.total::before {
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+}
+
+.stat-card.pending::before {
+  background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+}
+
+.stat-card.completed::before {
+  background: linear-gradient(90deg, var(--success-color) 0%, #059669 100%);
+}
+
+.stat-card.overdue::before {
+  background: linear-gradient(90deg, var(--danger-color) 0%, #dc2626 100%);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Touch devices - remove hover transform */
+@media (hover: none) and (pointer: coarse) {
+  .stat-card:hover {
+    transform: none;
+  }
+
+  .stat-card:active {
+    transform: scale(0.98);
+  }
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.stat-card.total .stat-icon {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(79, 70, 229, 0.15) 100%);
+  color: var(--primary-color);
+}
+
+.stat-card.pending .stat-icon {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.15) 100%);
+  color: #f59e0b;
+}
+
+.stat-card.completed .stat-icon {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.15) 100%);
+  color: var(--success-color);
+}
+
+.stat-card.overdue .stat-icon {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.15) 100%);
+  color: var(--danger-color);
+}
+
+.stat-icon svg {
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-2xl) var(--spacing-md);
+  animation: fadeIn var(--transition-slow);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.5;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.empty-state p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* ===== FOOTER WITH SIDEBAR ===== */
+.app-footer.with-sidebar {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-left: 280px;
+  /* Sidebar width */
+  transition: margin-left var(--transition-base);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large Tablets and Small Desktops (1025px - 1280px) */
+@media (max-width: 1280px) {
+  .container {
+    padding: 0 var(--spacing-lg);
+  }
+}
+
+/* Tablets (769px - 1024px) */
+@media (max-width: 1024px) {
+  .app-main.with-sidebar {
+    margin-left: 240px;
+  }
+
+  .app-footer.with-sidebar {
+    margin-left: 240px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Small Tablets (641px - 768px) */
+@media (max-width: 768px) {
+  .app-main.with-sidebar {
+    margin-left: 200px;
+  }
+
+  .app-footer.with-sidebar {
+    margin-left: 200px;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .stats-grid {
+    gap: var(--spacing-md);
+  }
+
+  .stat-card {
+    padding: var(--spacing-md);
+  }
+
+  .stat-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .stat-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* Mobile Devices (481px - 640px) */
+@media (max-width: 640px) {
+  .app-main.with-sidebar {
+    margin-left: 0;
+    padding: var(--spacing-xl) 0;
+    margin-top: 3.5rem;
+    /* Adjusted for smaller navbar */
+  }
+
+  .app-footer.with-sidebar {
+    margin-left: 0;
+    padding: var(--spacing-md);
+  }
+
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .page-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .page-title {
+    font-size: 1.375rem;
+  }
+
+  .date-filter-banner {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .date-filter-banner span {
+    font-size: 0.875rem;
+  }
+
+  .clear-filter-btn {
+    width: 100%;
+  }
+}
+
+/* Small Mobile Devices (320px - 480px) */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .page-subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .empty-icon {
+    font-size: 3rem;
+  }
+
+  .empty-state h3 {
+    font-size: 1.25rem;
+  }
+
+  .empty-state p {
+    font-size: 0.875rem;
+  }
+
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+
+  .stat-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .stat-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Extra Small Devices (< 320px) */
+@media (max-width: 320px) {
+  .page-title {
+    font-size: 1.125rem;
+  }
+
+  .stat-card {
+    min-height: 60px;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Increase touch targets */
+  .clear-filter-btn {
+    min-height: 48px;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  /* Remove hover effects that don't work on touch */
+  .stat-card:hover {
+    transform: none;
+  }
+
+  /* Add active state for touch feedback */
+  .clear-filter-btn:active {
+    opacity: 0.8;
+  }
+}
+
+/* Landscape Mobile Devices */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-main.with-sidebar {
+    padding: var(--spacing-lg) 0;
+  }
+
+  .page-header {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-sm);
+  }
+
+  .stat-card {
+    flex-direction: row;
+    padding: var(--spacing-sm);
+  }
+}
